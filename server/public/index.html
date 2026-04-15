@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Doubt Solver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar glass">
+        <div class="brand">
+          <div class="brand-dot"></div>
+          <div>
+            <h1>Smart Doubt Solver</h1>
+            <p>Personal learning assistant</p>
+          </div>
+        </div>
+
+        <section class="panel auth-panel">
+          <div class="auth-panel-head">
+            <h2>Account</h2>
+            <div id="auth-mode-toggle" class="mode-toggle">
+              <button data-mode="login" class="active">Login</button>
+              <button data-mode="signup">Signup</button>
+            </div>
+          </div>
+
+          <form id="auth-form" class="auth-form">
+            <input id="name-input" type="text" placeholder="Full Name" />
+            <input id="email-input" type="email" placeholder="Email" required />
+            <input
+              id="password-input"
+              type="password"
+              placeholder="Password"
+              required
+            />
+            <button id="auth-submit-btn" class="primary-btn" type="submit">
+              Login
+            </button>
+          </form>
+
+          <div id="user-card" class="user-card hidden">
+            <p id="user-name"></p>
+            <span id="user-email"></span>
+            <button id="logout-btn" class="ghost-btn">Logout</button>
+          </div>
+        </section>
+
+        <button id="new-chat-btn" class="primary-btn">+ New Conversation</button>
+
+        <section class="panel">
+          <h2>History</h2>
+          <p class="panel-hint">Search and filter saved doubts.</p>
+          <div class="filter-grid">
+            <input
+              id="history-search"
+              type="search"
+              placeholder="Search text"
+              autocomplete="off"
+            />
+            <select id="history-topic" aria-label="Topic">
+              <option value="">All topics</option>
+              <option value="General">General</option>
+              <option value="Java">Java</option>
+              <option value="Web">Web</option>
+              <option value="Database">Database</option>
+              <option value="Networking">Networking</option>
+              <option value="DSA">DSA</option>
+              <option value="Python">Python</option>
+              <option value="Systems">Systems</option>
+            </select>
+            <label class="date-label"
+              >From
+              <input id="history-from" type="date" />
+            </label>
+            <label class="date-label"
+              >To
+              <input id="history-to" type="date" />
+            </label>
+            <button type="button" id="history-apply" class="primary-btn filter-apply">
+              Apply filters
+            </button>
+          </div>
+          <ul id="history-list" class="history-list"></ul>
+          <button type="button" id="history-more" class="ghost-btn small-btn hidden">
+            Load more
+          </button>
+        </section>
+
+        <section class="panel">
+          <h2>Quick Prompts</h2>
+          <div class="chips">
+            <button class="chip" data-question="What is servlet in Java?">
+              What is servlet?
+            </button>
+            <button class="chip" data-question="Difference between TCP and UDP">
+              TCP vs UDP
+            </button>
+            <button class="chip" data-question="How does MongoDB indexing work?">
+              MongoDB indexing
+            </button>
+            <button class="chip" data-question="Explain array vs linked list">
+              Array vs Linked List
+            </button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Suggestions</h2>
+          <p class="panel-hint">Frequent topics and related past questions.</p>
+          <div id="suggestion-topics" class="chips suggestion-chips" aria-live="polite"></div>
+          <h3 class="panel-sub">Related questions</h3>
+          <ul id="suggestion-related" class="suggestion-list" aria-live="polite"></ul>
+          <button type="button" id="suggestions-refresh" class="ghost-btn small-btn">
+            Refresh suggestions
+          </button>
+        </section>
+
+        <section class="panel">
+          <h2>Bookmarks</h2>
+          <ul id="bookmarks-list" class="history-list"></ul>
+        </section>
+      </aside>
+
+      <main class="chat-area glass">
+        <header class="chat-header">
+          <div>
+            <h2>Doubt Chat</h2>
+            <p id="chat-subtitle">Ask your question and get instant help</p>
+          </div>
+          <div class="status">
+            <span class="status-dot"></span>
+            Connected
+          </div>
+        </header>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="chat-form" class="composer">
+          <textarea
+            id="question-input"
+            rows="1"
+            placeholder="Ask anything... e.g. What is servlet?"
+            required
+          ></textarea>
+          <button id="send-btn" type="submit">
+            <span>Send</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 12L20 4L14 20L11 13L4 12Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
