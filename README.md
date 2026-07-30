@@ -1,4 +1,4 @@
-# Smart Doubt Solver - Server
+# Smart Doubt Solver - Server    
 
 Backend API for the Smart Doubt Solver application.
 
